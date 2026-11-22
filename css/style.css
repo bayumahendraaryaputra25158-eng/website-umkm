@@ -987,3 +987,149 @@ audio {
     transform: none;
   }
 }
+
+/* =====================================================
+   P12 - Validasi form & preferensi lokal
+   ===================================================== */
+
+#form-kontak .hint,
+.pref-panel .hint {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+/* State error: warna + garis putus-putus + ikon + kata "Error" (tidak hanya warna).
+   Selector sengaja memakai nama elemen agar menang atas aturan #form-kontak input[type=...] */
+#form-kontak input[aria-invalid="true"],
+#form-kontak select[aria-invalid="true"],
+#form-kontak textarea[aria-invalid="true"] {
+  background: #fff1ee;
+  border-color: #b3261e;
+  border-style: dashed;
+}
+
+#form-kontak input[aria-invalid="true"]:focus,
+#form-kontak select[aria-invalid="true"]:focus,
+#form-kontak textarea[aria-invalid="true"]:focus {
+  background: #fff;
+  border-color: #b3261e;
+}
+
+.error {
+  margin: 0.35rem 0 0;
+  color: #b3261e;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.error::before {
+  content: "\26A0\FE0F  Error: ";
+}
+
+#form-kontak fieldset .error {
+  margin-top: var(--space-2);
+}
+
+/* Status form & preferensi */
+.status:empty {
+  display: none;
+}
+
+.status.sukses,
+.status.gagal {
+  max-width: 44rem;
+  margin: var(--space-3) auto;
+  padding: var(--space-2) var(--space-3);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+.status.sukses {
+  color: var(--pinus-tua);
+  background: #cfeadb;
+  border-left: 6px solid var(--pinus);
+}
+
+.status.sukses::before {
+  content: "\2714  ";
+}
+
+.status.gagal {
+  color: #7a1c15;
+  background: #ffd4cb;
+  border-left: 6px solid #b3261e;
+}
+
+.status.gagal::before {
+  content: "\26A0  ";
+}
+
+#status-form:focus {
+  outline: 3px solid var(--pinus);
+  outline-offset: 3px;
+}
+
+/* Panel preferensi */
+.pref-panel {
+  max-width: 44rem;
+  margin: var(--space-5) auto 0;
+  padding: var(--space-4);
+  background: var(--mentega);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--bayang);
+}
+
+.pref-panel h2 {
+  margin-top: 0;
+}
+
+.pref-panel .field {
+  margin-bottom: var(--space-3);
+}
+
+.pref-panel label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.pref-panel select {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  color: var(--tinta);
+  font: inherit;
+  background: var(--awan);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+}
+
+.pref-panel select:focus {
+  border-color: var(--pinus);
+}
+
+.pref-panel input[type="checkbox"] {
+  margin-right: var(--space-1);
+  accent-color: var(--jingga);
+}
+
+.secondary-button {
+  margin-left: var(--space-2);
+  color: var(--pinus-tua);
+  background: var(--awan);
+  border: 2px solid var(--pinus);
+  box-shadow: none;
+}
+
+.secondary-button:hover {
+  color: #fff;
+  background: var(--pinus);
+}
+
+@media (max-width: 41.99rem) {
+  .secondary-button {
+    margin: var(--space-2) 0 0;
+  }
+}
