@@ -1,84 +1,94 @@
-// js/newsletter.js - Preferensi non-sensitif disimpan di localStorage (JSON)
-(function () {
-  "use strict";
+"use strict";
 
-  const KEY = "kopi-lumping:preferensi";
-  const form = document.querySelector("#form-pref");
-  if (!form) return;
+const formNewsletter = document.querySelector("#form-newsletter");
+const newsletterEmail = document.querySelector("#newsletter-email");
+const newsletterError = document.querySelector("#newsletter-email-error");
+const newsletterStatus = document.querySelector("#newsletter-status");
 
-  const selPaket = document.querySelector("#pref-paket");
-  const selWaktu = document.querySelector("#pref-waktu");
-  const cbNews = document.querySelector("#pref-newsletter");
-  const btnHapus = document.querySelector("#pref-hapus");
-  const statusEl = document.querySelector("#status-pref");
+const NEWSLETTER_KEY = "kopi-nusa-newsletter-email";
 
-  function setStatus(teks, jenis) {
-    statusEl.textContent = teks;
-    statusEl.className = "status" + (jenis ? " " + jenis : "");
+function getNewsletterError() {
+  const validity = newsletterEmail.validity;
+
+  if (validity.valueMissing) return "Email wajib diisi.";
+  if (validity.typeMismatch) return "Format email belum sesuai, contoh: nama@email.com.";
+  return "";
+}
+
+function validasiNewsletter() {
+  newsletterEmail.setCustomValidity("");
+  const pesan = getNewsletterError();
+
+  newsletterEmail.setCustomValidity(pesan);
+  newsletterEmail.setAttribute("aria-invalid", pesan ? "true" : "false");
+  newsletterError.textContent = pesan;
+
+  return pesan === "";
+}
+
+function hapusNewsletterAman() {
+  try {
+    localStorage.removeItem(NEWSLETTER_KEY);
+  } catch (error) {
+    console.warn("Data newsletter tidak bisa dihapus.", error);
+  }
+}
+
+function simpanNewsletter(email) {
+  const data = { email, updatedAt: new Date().toISOString() };
+
+  try {
+    localStorage.setItem(NEWSLETTER_KEY, JSON.stringify(data));
+    return true;
+  } catch (error) {
+    console.warn("Email newsletter tidak bisa disimpan.", error);
+    return false;
+  }
+}
+
+function muatNewsletter() {
+  try {
+    const tersimpan = localStorage.getItem(NEWSLETTER_KEY);
+    if (!tersimpan) return;
+
+    const data = JSON.parse(tersimpan);
+    newsletterEmail.value = data.email ?? "";
+    newsletterStatus.textContent = "Email terakhir dimuat dari penyimpanan browser.";
+    newsletterStatus.classList.add("success");
+  } catch (error) {
+    console.warn("Data newsletter tidak valid.", error);
+    hapusNewsletterAman();
+    newsletterStatus.textContent = "Data newsletter rusak dan sudah direset.";
+    newsletterStatus.classList.remove("success");
+  }
+}
+
+formNewsletter.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const emailValid = validasiNewsletter();
+
+  if (!emailValid || !formNewsletter.checkValidity()) {
+    newsletterStatus.textContent = "Periksa kembali bagian yang ditandai.";
+    newsletterStatus.classList.remove("success");
+    formNewsletter.reportValidity();
+    newsletterEmail.focus();
+    return;
   }
 
-  function simpan(pref) {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(pref));
-      return true;
-    } catch (err) {
-      console.warn("Gagal menyimpan preferensi:", err.message);
-      return false;
-    }
+  const email = newsletterEmail.value.trim();
+  const berhasil = simpanNewsletter(email);
+
+  newsletterStatus.textContent = berhasil
+    ? `Terima kasih. ${email} tercatat untuk newsletter (data dummy).`
+    : "Email valid, tetapi tidak bisa disimpan di browser ini.";
+  newsletterStatus.classList.toggle("success", berhasil);
+});
+
+newsletterEmail.addEventListener("input", () => {
+  if (newsletterEmail.getAttribute("aria-invalid") === "true") {
+    validasiNewsletter();
   }
+});
 
-  // Baca + cek bentuk data. Data rusak dibuang agar halaman tetap berjalan.
-  function muat() {
-    try {
-      const mentah = localStorage.getItem(KEY);
-      if (mentah === null) return null;
-      const data = JSON.parse(mentah);
-      if (typeof data !== "object" || data === null || Array.isArray(data)) {
-        throw new Error("Bentuk data tidak sesuai");
-      }
-      return {
-        paket: typeof data.paket === "string" ? data.paket : "",
-        waktu: typeof data.waktu === "string" ? data.waktu : "",
-        newsletter: data.newsletter === true
-      };
-    } catch (err) {
-      console.warn("Data preferensi rusak, direset:", err.message);
-      try { localStorage.removeItem(KEY); } catch (e) { /* abaikan */ }
-      setStatus("Data preferensi rusak dan sudah direset. Silakan simpan ulang.", "gagal");
-      return null;
-    }
-  }
-
-  function terapkan(pref) {
-    // value yang tidak ada di daftar opsi otomatis menjadi "" (Belum dipilih)
-    selPaket.value = pref ? pref.paket : "";
-    selWaktu.value = pref ? pref.waktu : "";
-    cbNews.checked = pref ? pref.newsletter : false;
-  }
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const ok = simpan({
-      paket: selPaket.value,
-      waktu: selWaktu.value,
-      newsletter: cbNews.checked
-    });
-    setStatus(
-      ok ? "Preferensi tersimpan di browser ini."
-         : "Preferensi tidak dapat disimpan (penyimpanan browser tidak tersedia).",
-      ok ? "sukses" : "gagal"
-    );
-  });
-
-  btnHapus.addEventListener("click", () => {
-    try { localStorage.removeItem(KEY); } catch (err) { /* abaikan */ }
-    terapkan(null);
-    setStatus("Preferensi dihapus.", "sukses");
-  });
-
-  const awal = muat();
-  if (awal) {
-    terapkan(awal);
-    setStatus("Preferensi sebelumnya dimuat.", "sukses");
-  }
-})();
+muatNewsletter();
