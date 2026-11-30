@@ -3,6 +3,8 @@
 /* =====================================================
    Kopi Gunung Lumping - Desain C: "Pagi di Pegunungan"
    Fajar jingga, kabut hijau, pinus, lavender senja
+   (sudah digabung dengan style katalog/form dari CSS lama,
+    warnanya disesuaikan ke palet berwarna)
    ===================================================== */
 :root {
   --tinta: #2c2a3a;
@@ -37,6 +39,7 @@
   --radius-lg: 2rem;
 
   --bayang: 0 10px 28px rgb(46 107 87 / 14%);
+  --shadow-card: var(--bayang);
 
   --font-judul: "Young Serif", Georgia, serif;
   --font-isi: "Nunito", "DM Sans", Arial, sans-serif;
@@ -48,8 +51,14 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  min-width: 0;
+  overflow-x: hidden;
   color: var(--tinta);
   background: linear-gradient(180deg, #ffe6cf 0, #fff3e6 22rem, var(--kabut) 100%) fixed;
   font-family: var(--font-isi);
@@ -57,14 +66,36 @@ body {
   line-height: 1.7;
 }
 
-img {
+img,
+video {
   max-width: 100%;
   height: auto;
 }
 
+a {
+  color: var(--pinus);
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--pinus-tua);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.container,
 .page {
   width: min(100% - 2rem, 62rem);
   margin-inline: auto;
+}
+
+.page {
+  min-width: 0;
   padding-block: var(--space-6);
 }
 
@@ -123,30 +154,47 @@ h3 {
   display: none;
 }
 
+.section-note {
+  color: var(--color-muted);
+}
+
+.no-top-margin {
+  margin-top: var(--space-1);
+}
+
+.category-list {
+  padding-left: 1.25rem;
+}
+
+.category-list li {
+  margin-block: var(--space-1);
+}
+
 /* ============== Fokus & Skip Link ================= */
+
+:focus-visible {
+  outline: 3px solid var(--pinus);
+  outline-offset: 3px;
+}
 
 .skip-link {
   position: absolute;
   top: -5rem;
   left: var(--space-3);
-  z-index: 20;
+  z-index: 9999;
   padding: var(--space-2) var(--space-3);
   color: #fff;
+  text-decoration: none;
   background: var(--tinta);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:hover {
+  color: #fff;
 }
 
 .skip-link:focus {
   top: var(--space-3);
-}
-
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid var(--pinus);
-  outline-offset: 3px;
 }
 
 /* ============== Header & Navigasi ================= */
@@ -165,6 +213,7 @@ textarea:focus-visible {
   color: var(--pinus-tua);
   font-size: 1.35rem;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .brand::before {
@@ -194,6 +243,7 @@ textarea:focus-visible {
   justify-content: space-between;
   gap: var(--space-3);
   width: min(100% - 2rem, 62rem);
+  min-width: 0;
   margin-inline: auto;
 }
 
@@ -209,6 +259,7 @@ textarea:focus-visible {
 
 .nav li {
   margin: 0;
+  padding: 0;
 }
 
 .nav a {
@@ -230,9 +281,22 @@ textarea:focus-visible {
   background: var(--pinus);
 }
 
+.desktop-menu {
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* ----- Menu mobile (dropdown) ----- */
+
+.mobile-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+
 .mobile-menu summary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-1);
   padding: 0.35rem var(--space-3);
   color: #fff;
@@ -247,11 +311,36 @@ textarea:focus-visible {
   display: none;
 }
 
+.mobile-menu summary:hover {
+  background: var(--pinus-tua);
+}
+
+.hamburger {
+  display: inline-block;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
 .mobile-menu ul {
-  margin-top: var(--space-2);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 1000;
+  width: max-content;
+  min-width: 12rem;
+  max-width: min(15rem, calc(100vw - 2rem));
+  margin: 0;
   padding: var(--space-2);
   background: var(--kabut);
   border-radius: var(--radius-md);
+  box-shadow: var(--bayang);
+}
+
+.mobile-menu a {
+  display: block;
+  width: 100%;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
 }
 
 /* ============== Tombol ================= */
@@ -259,11 +348,14 @@ textarea:focus-visible {
 button,
 .button {
   display: inline-block;
+  max-width: 100%;
   padding: var(--space-2) var(--space-4);
   color: #fff;
   font: inherit;
   font-weight: 800;
+  text-decoration: none;
   cursor: pointer;
+  overflow-wrap: anywhere;
   background: var(--jingga);
   border: 0;
   border-radius: 999px;
@@ -271,7 +363,9 @@ button,
   transition: transform 0.15s, background-color 0.2s;
 }
 
-button:hover {
+button:hover,
+.button:hover {
+  color: #fff;
   background: var(--color-primary-strong);
   transform: translateY(-2px);
 }
@@ -284,6 +378,7 @@ button:hover {
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: var(--space-5);
+  min-width: 0;
   padding: var(--space-5) var(--space-5) 7rem;
   overflow: hidden;
   color: var(--tinta);
@@ -322,6 +417,10 @@ button:hover {
   min-width: 0;
 }
 
+.hero-content {
+  overflow-wrap: anywhere;
+}
+
 .hero h1 {
   margin: 0 0 var(--space-3);
   color: var(--pinus-tua);
@@ -345,8 +444,26 @@ button:hover {
   object-fit: cover;
 }
 
+.hero-badge {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 2;
+  padding: 0.25rem var(--space-3);
+  color: var(--pinus-tua);
+  font-weight: 800;
+  background: var(--mentega);
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgb(44 42 58 / 15%);
+}
+
 .hero-badge:empty {
   display: none;
+}
+
+.hero figcaption {
+  margin-top: var(--space-1);
+  color: var(--pinus-tua);
 }
 
 .hero button {
@@ -356,6 +473,7 @@ button:hover {
 }
 
 .hero button:hover {
+  color: var(--pinus-tua);
   background: var(--mentega);
 }
 
@@ -371,6 +489,8 @@ figure > .hero-image {
 .nilai-card,
 .media-card,
 .product-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--awan);
   border-radius: var(--radius-md);
   box-shadow: var(--bayang);
@@ -439,6 +559,8 @@ figure > .hero-image {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
   margin-block: var(--space-4);
 }
 
@@ -475,12 +597,66 @@ figure > .hero-image {
   text-align: left;
 }
 
+.product-desc {
+  color: var(--color-muted);
+}
+
+.product-detail {
+  margin: 0.4rem 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.product-highlight {
+  margin: 0 0 var(--space-3);
+  color: var(--pinus-tua);
+  font-weight: 700;
+}
+
+.product-summary {
+  margin: var(--space-2) 0 var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  color: var(--pinus-tua);
+  font-weight: 700;
+  background: var(--awan);
+  border-left: 6px solid var(--jingga);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--bayang);
+}
+
 .price,
+.product-card .price,
 .product-card .priceProduk {
   margin-top: auto;
   color: #d4551a;
   font-size: 1.2rem;
   font-weight: 800;
+}
+
+/* harga coret + harga akhir + badge diskon */
+.price .price-old,
+.price-normal {
+  color: var(--color-muted);
+  font-size: 0.9em;
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.price .price-final,
+.price-promo {
+  color: #c2410c;
+  font-weight: 800;
+}
+
+.discount-tag,
+.discount-badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  color: #8f2a1c;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #ffd4cb;
+  border-radius: 999px;
 }
 
 .product-badge {
@@ -507,6 +683,7 @@ figure > .hero-image {
 
 .card-actions a {
   display: inline-block;
+  max-width: 100%;
   padding: 0.35rem var(--space-3);
   color: var(--pinus);
   font-weight: 700;
@@ -529,6 +706,20 @@ figure > .hero-image {
   background: var(--jingga);
 }
 
+/* daftar produk 2 kolom (halaman tertentu) */
+.product-grid-2 .product-card h3 {
+  margin-block: 0 var(--space-1);
+}
+
+.product-grid-2 .product-card p {
+  margin-block: 0;
+}
+
+.product-grid-2 .product-card .price {
+  margin-top: var(--space-2);
+  font-size: 1.1rem;
+}
+
 /* ============== Katalog dinamis ================= */
 
 .produk-status,
@@ -547,10 +738,47 @@ figure > .hero-image {
   border-radius: 999px;
 }
 
-#produk-grid {
+#produk-grid,
+#produk-dinamis {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: var(--space-4);
+  min-width: 0;
+  width: 100%;
+}
+
+#produk-grid .product-card,
+#produk-dinamis .product-card {
+  gap: 0.5rem;
+}
+
+/* status pemuatan katalog (dipakai script.js) */
+.catalog-status,
+.status-text {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+.catalog-status.loading {
+  color: #3b2f7a;
+  background: var(--lavender);
+}
+
+.catalog-status.success {
+  color: var(--pinus-tua);
+  background: #cfeadb;
+}
+
+.catalog-status.empty {
+  color: #7a4300;
+  background: var(--mentega);
+}
+
+.catalog-status.error {
+  color: #7a1c15;
+  background: #ffd4cb;
 }
 
 .category-note {
@@ -563,6 +791,7 @@ figure > .hero-image {
 .stock-badge {
   display: inline-flex;
   align-self: flex-start;
+  width: fit-content;
   margin-block: var(--space-2);
   padding: 0.2rem 0.8rem;
   color: var(--pinus-tua);
@@ -646,6 +875,10 @@ figure > .hero-image {
   border-radius: var(--radius-md);
 }
 
+.empty-state .ghost-button {
+  align-self: center;
+}
+
 /* ============== Tabel ================= */
 
 table {
@@ -659,16 +892,41 @@ table {
 }
 
 .table-scroll {
+  width: 100%;
   max-width: 100%;
+  margin-block: var(--space-3);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
 }
 
 .table-scroll table {
   min-width: 32rem;
+  margin: 0;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid var(--pinus);
+  outline-offset: 3px;
+}
+
+.table-box {
+  padding: var(--space-3);
+  background: rgb(255 255 255 / 55%);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--bayang);
+}
+
+.table-box .table-scroll {
+  margin-block: 0;
+}
+
+.table-box table {
+  box-shadow: none;
 }
 
 caption {
   margin-bottom: var(--space-2);
+  padding-bottom: var(--space-1);
   color: var(--pinus-tua);
   font-weight: 800;
   text-align: left;
@@ -678,6 +936,7 @@ th,
 td {
   padding: var(--space-2) var(--space-3);
   text-align: left;
+  vertical-align: top;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -690,6 +949,10 @@ tbody th {
   background: var(--kabut);
 }
 
+tbody tr:nth-child(even) td {
+  background: #fff8ee;
+}
+
 tbody tr:hover td {
   background: var(--mentega);
 }
@@ -697,6 +960,12 @@ tbody tr:hover td {
 tbody tr:last-child th,
 tbody tr:last-child td {
   border-bottom: 0;
+}
+
+.price-cell {
+  color: #c2410c;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 /* ============== Galeri ================= */
@@ -721,6 +990,7 @@ figcaption {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+  min-width: 0;
 }
 
 .media-card {
@@ -729,6 +999,7 @@ figcaption {
 }
 
 .media-card img {
+  object-fit: cover;
   border-radius: var(--radius-sm);
 }
 
@@ -748,6 +1019,131 @@ audio {
   width: 100%;
   max-width: 38rem;
   margin: 0 auto;
+}
+
+/* ============== Form umum (.field) ================= */
+
+form {
+  min-width: 0;
+}
+
+.field {
+  min-width: 0;
+  margin-bottom: var(--space-3);
+}
+
+.field label,
+legend {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  color: var(--tinta);
+  background: var(--awan);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--pinus);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--kabut);
+  border-radius: var(--radius-md);
+}
+
+fieldset label {
+  display: block;
+  margin-block: var(--space-2);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: auto;
+  max-width: none;
+  accent-color: var(--jingga);
+}
+
+.field .checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.field .checkbox-label input {
+  flex: 0 0 auto;
+  margin-top: 0.35rem;
+}
+
+.field-hint {
+  margin: var(--space-1) 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.field-error,
+.form-feedback {
+  margin: 0;
+  color: #b3261e;
+  font-weight: 800;
+}
+
+.field-error {
+  min-height: 1.4rem;
+  margin-top: var(--space-1);
+}
+
+.form-feedback {
+  margin-top: var(--space-3);
+}
+
+.form-feedback.success {
+  color: var(--pinus-tua);
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  background: #fff1ee;
+  border-color: #b3261e;
+  box-shadow: 0 0 0 3px rgb(179 38 30 / 15%);
+}
+
+fieldset:has([aria-invalid="true"]) {
+  border-color: #b3261e;
+}
+
+.pref-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-3) var(--space-2);
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* ============== Kontak ================= */
@@ -830,15 +1226,19 @@ audio {
   padding: var(--space-3);
   color: #e3f1e8;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
   background: var(--pinus-tua);
   border-radius: var(--radius-md);
 }
 
 .contact-section {
   max-width: 44rem;
+  min-width: 0;
   margin: var(--space-5) auto 0;
   padding: var(--space-5) var(--space-4);
   text-align: center;
+  overflow-wrap: anywhere;
   background: linear-gradient(135deg, var(--lavender), var(--fajar));
   border-radius: var(--radius-lg);
 }
@@ -860,6 +1260,7 @@ audio {
 }
 
 .contact-section a:hover {
+  color: #fff;
   background: #167a45;
 }
 
@@ -905,8 +1306,14 @@ audio {
   }
 
   .product-grid,
-  #produk-grid {
+  #produk-grid,
+  #produk-dinamis {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-summary {
+    padding: var(--space-2);
+    font-size: 0.875rem;
   }
 }
 
@@ -917,6 +1324,10 @@ audio {
 
   .gallery-grid,
   .nilai-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-grid.product-grid-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -979,11 +1390,16 @@ audio {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   * {
     transition: none !important;
   }
 
-  button:hover {
+  button:hover,
+  .button:hover {
     transform: none;
   }
 }

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "kopi-tubruk-lumping",
+    "name": "Kopi Tubruk lumping",
+    "category": "Kopi",
+    "price": 20000,
+    "stock": 25,
+    "featured": true,
+    "discountPercent": 10,
+    "description": "Produk kopi pilihan"
+  },
+  {
+    "id": "latte-caramel",
+    "name": "latte caramel",
+    "category": "Kopi",
+    "price": 22000,
+    "stock": 18,
+    "featured": false,
+    "discountPercent": 0,
+    "description": "Produk kopi pilihan"
+  },
+  {
+    "id": "americano",
+    "name": "americano",
+    "category": "Kopi",
+    "price": 22222,
+    "stock": 12,
+    "featured": false,
+    "discountPercent": 10,
+    "description": "Produk kopi pilihan"
+  },
+  {
+    "id": "paket-seduh-enak",
+    "name": "Paket Seduh Enak",
+    "category": "Bundling",
+    "price": 75000,
+    "stock": 0,
+    "featured": false,
+    "discountPercent": 0,
+    "description": "Paket hemat"
+  },
+  {
+    "id": "paket-seduh-rumahan",
+    "name": "Paket seduh rumahan",
+    "category": "Bundling",
+    "price": 25000,
+    "stock": 5,
+    "featured": false,
+    "discountPercent": 0,
+    "description": "Paket tester untuk pelanggan baru."
+  }
+]
